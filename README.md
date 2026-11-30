@@ -2,7 +2,7 @@
 
 Is it still worth fine-tuning a small multilingual model for a low-resource language, or can a general-purpose large language model do the job with no training at all?
 
-**Paper:** [Is fine-tuning still worth it for a low-resource language? (PDF)](paper/Dahal_2026_nepali_sentiment_finetune_vs_llm.pdf), also on [my website](https://subarna007.github.io/personalwebsite/#nepali).
+**Paper:** [Is fine-tuning still worth it for a low-resource language? (PDF)](paper/Dahal_2026_nepali_sentiment_finetune_vs_llm.pdf), also on [my website](https://subarnadahal007.com.np/#nepali). Version 2 (30 November 2026) adds a related-work section and a fully detailed methodology.
 
 This project answers that question for **Nepali**, on a public benchmark of 33.5k COVID-19 tweets labelled positive, neutral or negative. Three approaches are evaluated on exactly the same held-out test set:
 
@@ -27,11 +27,11 @@ Macro-F1 is the main metric because the classes are not balanced. Results are fr
 
 ### Uncertainty and significance
 
-95% intervals from 2,000 bootstrap resamples of the test set; McNemar's test on the tweets each method gets right.
+95% intervals from 2,000 bootstrap resamples of the test set (seed 42, the same resamples for every method); exact McNemar test on the tweets each method gets right. All of these numbers are recomputed from the saved predictions by `python src/stats.py`.
 
 | Method | Macro-F1 (95% CI) |
 |---|---|
-| TF-IDF + logistic regression | 0.657 (0.640-0.675) |
+| TF-IDF + logistic regression | 0.657 (0.640-0.674) |
 | Qwen2.5-3B, zero-shot | 0.480 (0.462-0.498) |
 | Qwen2.5-3B, 2 per class | 0.539 (0.520-0.557) |
 | Fine-tuned XLM-RoBERTa | 0.707 (0.688-0.725) |
@@ -39,6 +39,7 @@ Macro-F1 is the main metric because the classes are not balanced. Results are fr
 | Comparison | Difference in macro-F1 (95% CI) | McNemar p |
 |---|---|---|
 | XLM-R vs TF-IDF | 0.051 (0.030-0.072) | 4e-19 |
+| XLM-R vs LLM 2-shot | 0.168 (0.146-0.191) | 1e-57 |
 | TF-IDF vs LLM 2-shot | 0.118 (0.096-0.141) | 9e-12 |
 | LLM 2-shot vs LLM zero-shot | 0.059 (0.040-0.078) | 2e-21 |
 
@@ -105,6 +106,7 @@ python src/zero_shot_llm.py --shots 0              # GPU
 python src/zero_shot_llm.py --shots 2              # GPU
 python src/make_report.py                          # builds the results table
 python src/make_figures.py                         # builds the summary figures
+python src/stats.py                                # bootstrap intervals, McNemar tests, length analysis
 ```
 
 `notebooks/experiments.ipynb` runs the same steps in a notebook. Useful options: `--model` to try another encoder or LLM, `--class_weights` for a class-weighted loss, and `--max_samples` to evaluate the LLM on a smaller stratified subset.
@@ -118,6 +120,7 @@ src/train_transformer.py  XLM-RoBERTa fine-tuning
 src/zero_shot_llm.py      zero-shot / few-shot LLM evaluation
 src/make_report.py        results table for README and results/results.md
 src/make_figures.py       summary figures
+src/stats.py              bootstrap intervals, McNemar tests and length analysis
 paper/                    the write-up (LaTeX source and PDF)
 notebooks/                notebook version of the full run
 results/                  metrics (JSON), confusion matrices, predictions
