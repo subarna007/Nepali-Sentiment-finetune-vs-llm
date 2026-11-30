@@ -1,0 +1,119 @@
+{
+  "n_test": 3346,
+  "n_boot": 2000,
+  "seed": 42,
+  "methods": {
+    "tfidf_logreg": {
+      "name": "TF-IDF + logistic regression",
+      "macro_f1": 0.6567906499996915,
+      "ci95": [
+        0.6397818722967604,
+        0.6744547432657615
+      ]
+    },
+    "llm_qwen2_5_3b_instruct_0shot": {
+      "name": "Qwen2.5-3B, zero-shot",
+      "macro_f1": 0.4799421741972225,
+      "ci95": [
+        0.46240518618404514,
+        0.4980232474078563
+      ]
+    },
+    "llm_qwen2_5_3b_instruct_2shot": {
+      "name": "Qwen2.5-3B, 2 per class",
+      "macro_f1": 0.53909791660489,
+      "ci95": [
+        0.5204000337783294,
+        0.55698913929028
+      ]
+    },
+    "finetuned_xlm_roberta_base": {
+      "name": "XLM-RoBERTa, fine-tuned",
+      "macro_f1": 0.7074421298403962,
+      "ci95": [
+        0.6880598487917422,
+        0.7248880992758779
+      ]
+    }
+  },
+  "pairs": [
+    {
+      "a": "finetuned_xlm_roberta_base",
+      "b": "tfidf_logreg",
+      "delta_macro_f1": 0.05065147984070473,
+      "ci95": [
+        0.029927064822038864,
+        0.07204914451459848
+      ],
+      "only_a_right": 505,
+      "only_b_right": 259,
+      "mcnemar_exact_p": 3.831847628486387e-19
+    },
+    {
+      "a": "tfidf_logreg",
+      "b": "llm_qwen2_5_3b_instruct_2shot",
+      "delta_macro_f1": 0.11769273339480146,
+      "ci95": [
+        0.09555083790254648,
+        0.14064886118825937
+      ],
+      "only_a_right": 629,
+      "only_b_right": 409,
+      "mcnemar_exact_p": 8.946018009679093e-12
+    },
+    {
+      "a": "llm_qwen2_5_3b_instruct_2shot",
+      "b": "llm_qwen2_5_3b_instruct_0shot",
+      "delta_macro_f1": 0.05915574240766752,
+      "ci95": [
+        0.0400054111686273,
+        0.0778935840815627
+      ],
+      "only_a_right": 654,
+      "only_b_right": 354,
+      "mcnemar_exact_p": 2.3516517092619203e-21
+    },
+    {
+      "a": "finetuned_xlm_roberta_base",
+      "b": "llm_qwen2_5_3b_instruct_2shot",
+      "delta_macro_f1": 0.1683442132355062,
+      "ci95": [
+        0.14618641933907756,
+        0.1912539076789214
+      ],
+      "only_a_right": 677,
+      "only_b_right": 211,
+      "mcnemar_exact_p": 1.270122447390722e-57
+    }
+  ],
+  "length": {
+    "1-10": {
+      "n": 1094,
+      "tfidf_logreg": 0.715430414276231,
+      "llm_qwen2_5_3b_instruct_0shot": 0.5552926545057227,
+      "llm_qwen2_5_3b_instruct_2shot": 0.6123465420209837,
+      "finetuned_xlm_roberta_base": 0.7896507315002231
+    },
+    "11-20": {
+      "n": 930,
+      "tfidf_logreg": 0.6367503057331861,
+      "llm_qwen2_5_3b_instruct_0shot": 0.4411029211029211,
+      "llm_qwen2_5_3b_instruct_2shot": 0.5006256305737651,
+      "finetuned_xlm_roberta_base": 0.6846092915724412
+    },
+    "21-40": {
+      "n": 1189,
+      "tfidf_logreg": 0.621718430318836,
+      "llm_qwen2_5_3b_instruct_0shot": 0.42058931082285644,
+      "llm_qwen2_5_3b_instruct_2shot": 0.4749164526386669,
+      "finetuned_xlm_roberta_base": 0.6485015999887906
+    },
+    ">40": {
+      "n": 133,
+      "tfidf_logreg": 0.5393796633623004,
+      "llm_qwen2_5_3b_instruct_0shot": 0.3885836385836386,
+      "llm_qwen2_5_3b_instruct_2shot": 0.46156730667476453,
+      "finetuned_xlm_roberta_base": 0.5952380952380952
+    }
+  }
+}
