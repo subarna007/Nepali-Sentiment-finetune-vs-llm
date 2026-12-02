@@ -135,11 +135,11 @@ All weights of \texttt{xlm-roberta-base} \cite{conneau2020} were fine-tuned with
 \subsection{LLM, zero-shot and few-shot}
 Qwen2.5-3B-Instruct \cite{qwen2024} was run in float16 with no training of any kind. Each tweet was presented through the model's own chat template, with the following system message, given in English:
 
-\begin{quote}\small
+\begin{quote}\small\raggedright
 \texttt{You are a sentiment classifier for tweets written in Nepali. Classify the sentiment of the tweet as exactly one of: positive, negative, neutral. Reply with only that one English word.}
 \end{quote}
 
-and a user message of the form \texttt{Tweet: <tweet text>}. In the few-shot setting, two training tweets per class (six in total) were drawn once with a fixed seed (pandas \texttt{groupby(...).sample(n=2, random\_state=42)}), shuffled, and inserted before the test tweet as earlier user--assistant turns (\texttt{Tweet: <example>} followed by the assistant reply \texttt{positive}, \texttt{negative} or \texttt{neutral}). The same six examples were used for every test tweet. Generation was greedy (no sampling) with at most 8 new tokens, in batches of 16 with left padding.
+and a user message of the form \texttt{Tweet: <tweet text>}. In the few-shot setting, two training tweets per class (six in total) were drawn once with a fixed seed (pandas \texttt{groupby(...)}\allowbreak\texttt{.sample(n=2,}\allowbreak\ \texttt{random\_state=42)}), shuffled, and inserted before the test tweet as earlier user--assistant turns (\texttt{Tweet: <example>} followed by the assistant reply \texttt{positive}, \texttt{negative} or \texttt{neutral}). The same six examples were used for every test tweet. Generation was greedy (no sampling) with at most 8 new tokens, in batches of 16 with left padding.
 
 The reply was lower-cased and mapped to a label by finding the first occurrence of an English label word (or its Nepali equivalent, in case the model answered in Nepali); a reply with no label word would have counted as an error. In practice every one of the $2\times3{,}346$ replies was exactly one of the three English words, so no reply had to be discarded or interpreted.
 
@@ -152,7 +152,7 @@ I report accuracy, per-class precision, recall and F1, and macro-F1, the unweigh
 
 \textbf{Length analysis.} Test tweets were grouped by the number of whitespace-separated words (1--10, 11--20, 21--40 and over 40) and macro-F1 was computed within each group.
 
-\textbf{Reproducibility.} Each method is one script in the repository (\texttt{baseline\_tfidf.py}, \texttt{train\_transformer.py}, \texttt{zero\_shot\_llm.py}), and each writes its metrics and per-tweet predictions to \texttt{results/}. The script \texttt{stats.py} recomputes every interval, test and length result in this paper from those prediction files. All experiments were run from one notebook (\texttt{notebooks/experiments.ipynb}) on a single NVIDIA T4 GPU.
+{\sloppy \textbf{Reproducibility.} Each method is one script in the repository (\texttt{baseline\_tfidf.py}, \texttt{train\_transformer.py}, \texttt{zero\_shot\_llm.py}), and each writes its metrics and per-tweet predictions to \texttt{results/}. The script \texttt{stats.py} recomputes every interval, test and length result in this paper from those prediction files. All experiments were run from one notebook (\texttt{notebooks/experiments.ipynb}) on a single NVIDIA T4 GPU.\par}
 
 \section{Results}
 
@@ -260,10 +260,10 @@ NepCOV19Tweets was created by Sitaula et al.\ \cite{sitaula2021}; I used the pub
 \bibitem{lai2023} Lai VD, Ngo NT, Pouran Ben Veyseh A, Man H, Dernoncourt F, Bui T, et al. ChatGPT beyond English: towards a comprehensive evaluation of large language models in multilingual learning. In: Findings of EMNLP 2023.
 \bibitem{zhang2023} Zhang W, Deng Y, Liu B, Pan SJ, Bing L. Sentiment analysis in the era of large language models: a reality check. arXiv:2305.15005; 2023.
 \bibitem{hasan2024} Hasan MA, Das S, Anjum A, Alam F, Anjum A, Sarker A, Noori SRH. Zero- and few-shot prompting with LLMs: a comparative study with fine-tuned models for Bangla sentiment analysis. In: LREC-COLING 2024. p. 17808--17818.
-\bibitem{piryani2020} Piryani R, Piryani B, Singh VK, Pinto D. Sentiment analysis in Nepali: exploring machine learning and lexicon-based approaches. Journal of Intelligent \& Fuzzy Systems. 2020:2201--2212. doi: 10.3233/JIFS-179884
+\bibitem{piryani2020} Piryani R, Piryani B, Singh VK, Pinto D. Sentiment analysis in Nepali: exploring machine learning and lexicon-based approaches. Journal of Intelligent \& Fuzzy Systems. 2020;39(2):2201--2212. doi: 10.3233/JIFS-179884
 \bibitem{sitaula2021} Sitaula C, Basnet A, Mainali A, Shahi TB. Deep learning-based methods for sentiment analysis on Nepali COVID-19-related tweets. Computational Intelligence and Neuroscience. 2021;2021:2158184. doi: 10.1155/2021/2158184
 \bibitem{shahi2022hybrid} Shahi TB, Sitaula C, Paudel N. A hybrid feature extraction method for Nepali COVID-19-related tweets classification. Computational Intelligence and Neuroscience. 2022;2022:5681574. doi: 10.1155/2022/5681574
-\bibitem{sitaula2023mcnn} Sitaula C, Shahi TB. Multi-channel CNN to classify Nepali COVID-19 related tweets using hybrid features. Journal of Ambient Intelligence and Humanized Computing. 2023:2047--2056. doi: 10.1007/s12652-023-04692-9
+\bibitem{sitaula2023mcnn} Sitaula C, Shahi TB. Multi-channel CNN to classify Nepali COVID-19 related tweets using hybrid features. Journal of Ambient Intelligence and Humanized Computing. 2023;14(3):2047--2056. doi: 10.1007/s12652-023-04692-9
 \bibitem{adhikari2022} Adhikari R, Thapaliya S, Basnet N, Poudel S, Shakya A, Khanal B. COVID-19-related Nepali tweets classification in a low resource setting. In: Proceedings of the Seventh Workshop on Social Media Mining for Health Applications (SMM4H). 2022. p. 209--215.
 \bibitem{khanuja2021} Khanuja S, Bansal D, Mehtani S, Khosla S, Dey A, Gopalan B, et al. MuRIL: multilingual representations for Indian languages. arXiv:2103.10730; 2021.
 \bibitem{sitoula2025} Sitoula S, Shahi TB, Bhatt LP, Pokhrel A, Neupane A. NepEMO: a multi-label emotion and sentiment analysis on Nepali Reddit with linguistic insights and temporal trends. arXiv:2512.22823; 2025.
