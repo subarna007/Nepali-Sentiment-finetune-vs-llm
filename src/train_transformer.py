@@ -76,7 +76,9 @@ def main():
     ap.add_argument("--class_weights", action="store_true",
                     help="Weight the loss by inverse class frequency")
     ap.add_argument("--save_model", default=None, help="Directory to save the best model")
-    ap.add_argument("--seed", type=int, default=42)
+    ap.add_argument("--seed", type=int, default=42, help="seed for weight init and data order")
+    ap.add_argument("--split_seed", type=int, default=42,
+                    help="seed of the train/val/test split; keep at 42 so every run uses the paper's split")
     args = ap.parse_args()
 
     set_seed(args.seed)
@@ -84,7 +86,7 @@ def main():
     use_amp = device.type == "cuda"
     print(f"Device: {device}")
 
-    train, val, test = load_splits(args.dataset, args.data_csv, args.seed)
+    train, val, test = load_splits(args.dataset, args.data_csv, args.split_seed)
     print(f"train={len(train)} val={len(val)} test={len(test)}")
 
     tokenizer = AutoTokenizer.from_pretrained(args.model)
@@ -143,7 +145,7 @@ def main():
         "train_minutes": round((time.time() - start) / 60, 1),
         "hyperparameters": {k: getattr(args, k) for k in
                             ("epochs", "batch_size", "lr", "max_len", "weight_decay",
-                             "warmup_ratio", "class_weights", "seed")},
+                             "warmup_ratio", "class_weights", "seed", "split_seed")},
     })
     if args.save_model:
         model.save_pretrained(args.save_model)
