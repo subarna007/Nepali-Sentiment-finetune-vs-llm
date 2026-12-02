@@ -17,6 +17,7 @@
 \usepackage{fancyhdr}
 \usepackage{lastpage}
 \usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Is fine-tuning still worth it for a low-resource language? A controlled comparison of XLM-RoBERTa, a small open LLM and a character n-gram baseline for Nepali tweet sentiment},pdfauthor={Subarna Dahal},pdfsubject={Preprint},pdfkeywords={Nepali, sentiment analysis, low-resource languages, XLM-RoBERTa, large language models}}
 
 \graphicspath{{figs/}}
 \setstretch{1.15}
@@ -43,10 +44,8 @@
 \vspace{1.0em}
 {\large Subarna Dahal\par}
 \vspace{0.3em}
-{\small Lalitpur, Nepal\quad$\cdot$\quad \href{mailto:dahalsubarna9@gmail.com}{dahalsubarna9@gmail.com}\quad$\cdot$\quad ORCID \href{https://orcid.org/0009-0001-1381-2628}{0009-0001-1381-2628}\par}
+{\small Independent Researcher, Lalitpur, Nepal\quad$\cdot$\quad \href{mailto:dahalsubarna9@gmail.com}{dahalsubarna9@gmail.com}\quad$\cdot$\quad ORCID \href{https://orcid.org/0009-0001-1381-2628}{0009-0001-1381-2628}\par}
 {\small Code and results: \url{https://github.com/subarna007/nepali-sentiment-finetune-vs-llm}\par}
-\vspace{0.3em}
-{\small Version 2, 30 November 2026 (first version 18 November 2026)\par}
 \end{center}
 \vspace{0.4em}
 \noindent\rule{\textwidth}{0.4pt}
@@ -60,7 +59,7 @@
 
 \textbf{Results.} Fine-tuned XLM-RoBERTa reached a macro-F1 of 0.707 (95\% CI 0.688--0.725), ahead of the TF-IDF baseline at 0.657 (0.640--0.674; paired difference 0.051, 0.030--0.072; McNemar $p<10^{-18}$). The LLM reached 0.480 (0.462--0.498) zero-shot and 0.539 (0.520--0.557) with six examples, below the baseline in both settings. The LLM's errors were biased rather than random: zero-shot it labelled 581 of 1,360 negative tweets as positive, and with examples the bias flipped towards negative. Neutral was the hardest class for every method (F1 at most 0.49), and all methods did worse on longer tweets.
 
-\textbf{Conclusions.} For Nepali sentiment, a fine-tuned 278M-parameter encoder clearly beats a 3B-parameter LLM used without training, and even a character n-gram model does. With a few thousand labels available, fine-tuning remains the better choice. The weak neutral class points to label ambiguity that no model choice fixes.
+\textbf{Conclusions.} For Nepali sentiment, a fine-tuned 278M-parameter encoder clearly beats a 3B-parameter LLM used without training, and even a character n-gram model does. With tens of thousands of labels available, fine-tuning remains the better choice. The weak neutral class points to label ambiguity that no model choice fixes.
 
 \textbf{Keywords:} Nepali; sentiment analysis; low-resource languages; XLM-RoBERTa; large language models; zero-shot; few-shot; evaluation\par
 }
@@ -251,9 +250,6 @@ On a leakage-free split of Nepali COVID-19 tweets, fine-tuned XLM-RoBERTa reache
 
 \section*{Data and code availability}
 NepCOV19Tweets was created by Sitaula et al.\ \cite{sitaula2021}; I used the public copy on the Hugging Face Hub (\texttt{raygx/NepCov19Tweets}), and the data belong to their original authors. All code, the exact prompts, metrics, per-tweet predictions, figures and the statistics script are at \url{https://github.com/subarna007/nepali-sentiment-finetune-vs-llm}.
-
-\section*{Changes in version 2}
-Added a related-work section covering earlier work on Nepali sentiment and on NepCOV19Tweets in particular, Nepali language models, and LLM-versus-fine-tuning studies; expanded the data and methods sections (source and label mapping, every pre-processing step, the exact prompt and example format, output parsing, selection on the validation set, and how intervals and tests were computed); added the analysis script \texttt{stats.py}; added the XLM-RoBERTa vs.\ LLM comparison to Table~\ref{tab:paired}; corrected the upper TF-IDF interval bound (0.674, previously 0.675). The experiments and results are otherwise unchanged.
 
 \begin{thebibliography}{99}\small
 \bibitem{joshi2020} Joshi P, Santy S, Budhiraja A, Bali K, Choudhury M. The state and fate of linguistic diversity and inclusion in the NLP world. In: ACL 2020. p. 6282--6293.
