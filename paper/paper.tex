@@ -59,7 +59,7 @@
 
 \textbf{Results.} Fine-tuned XLM-RoBERTa reached a macro-F1 of 0.707 (95\% CI 0.688--0.725), ahead of the TF-IDF baseline at 0.657 (0.640--0.674; paired difference 0.051, 0.030--0.072; McNemar $p<10^{-18}$). The LLM reached 0.480 (0.462--0.498) zero-shot and 0.539 (0.520--0.557) with six examples, below the baseline in both settings. The LLM's errors were biased rather than random: zero-shot it labelled 581 of 1,360 negative tweets as positive, and with examples the bias flipped towards negative. Neutral was the hardest class for every method (F1 at most 0.49), and all methods did worse on longer tweets.
 
-\textbf{Conclusions.} For Nepali sentiment, a fine-tuned 278M-parameter encoder clearly beats a 3B-parameter LLM used without training, and even a character n-gram model does. With tens of thousands of labels available, fine-tuning remains the better choice. The weak neutral class points to label ambiguity that no model choice fixes.
+\textbf{Conclusions.} For Nepali sentiment, a fine-tuned 278M-parameter encoder clearly beats a 3B-parameter LLM used without training, and even a character n-gram model does. For a 3B-parameter open model on noisy Nepali social-media text, with about 27,000 training labels available, fine-tuning remains the better choice. The weak neutral class points to label ambiguity that no model choice fixes.
 
 \textbf{Keywords:} Nepali; sentiment analysis; low-resource languages; XLM-RoBERTa; large language models; zero-shot; few-shot; evaluation\par
 }
@@ -190,6 +190,8 @@ LLM 2-shot vs.\ LLM zero-shot & 0.059 (0.040--0.078) & 654 & 354 & $2\times10^{-
 
 \textbf{Fine-tuning wins.} Fine-tuned XLM-RoBERTa was the best method on every score (Table~\ref{tab:main}). Its lead over TF-IDF, 5.1 macro-F1 points, is clear of zero in the paired bootstrap, and it was right on 505 tweets that TF-IDF got wrong against 259 the other way round (Table~\ref{tab:paired}).
 
+\textbf{Seed variation.} To check that this lead does not depend on one lucky run, fine-tuning was repeated three more times on the same split with training seeds 42, 1 and 2 (same hyperparameters, one T4 GPU each). Test macro-F1 was 0.699, 0.703 and 0.693 (mean 0.698, SD 0.005); the repeat with seed 42 did not reproduce the original 0.707 exactly because GPU training is not bit-for-bit deterministic. Every repeat beat TF-IDF, by 0.036 to 0.046 macro-F1 (paired 95\% intervals all above zero, lowest bound 0.016; McNemar $p<10^{-15}$ in each case). Neutral F1 stayed between 0.45 and 0.47. The headline result in Table~\ref{tab:main} is the original run, which sits at the top of this range; a fair expectation for a new run is about 0.70.
+
 \textbf{The untrained LLM is below a simple baseline.} Zero-shot, the LLM reached 0.480 macro-F1, 18 points below TF-IDF. Six examples in the prompt raised it to 0.539, a real improvement (Table~\ref{tab:paired}), but it stayed 12 points below the baseline and 17 points below the fine-tuned model.
 
 \begin{figure}[H]
@@ -243,10 +245,10 @@ Two findings are worth stressing for anyone using LLMs in a low-resource languag
 \end{itemize}
 
 \section{Limitations}
-One dataset and one domain (COVID-19 tweets); only exact duplicates were removed, so near-duplicates (for example retweets with small edits) may remain across splits; one random seed for fine-tuning, which can matter for transformers \cite{dodge2020}; hyperparameters for XLM-RoBERTa were not tuned; one LLM, one prompt in English and one fixed set of six examples; and subjective labels. Differences of a point or less should not be read as meaningful.
+One dataset and one domain (COVID-19 tweets); only exact duplicates were removed, so near-duplicates (for example retweets with small edits) may remain across splits; the main fine-tuning result is one run, and three repeats with other seeds scored 0.693--0.703, so seed variation is about $\pm$0.005 \cite{dodge2020}; hyperparameters for XLM-RoBERTa were not tuned; one LLM, one prompt in English and one fixed set of six examples; and subjective labels. Differences of a point or less should not be read as meaningful.
 
 \section{Conclusion}
-On a leakage-free split of Nepali COVID-19 tweets, fine-tuned XLM-RoBERTa reached 0.707 macro-F1, a character n-gram baseline 0.657, and a 3B-parameter instruction-tuned LLM 0.480 zero-shot and 0.539 with six examples. For Nepali sentiment classification, fine-tuning a multilingual encoder remains the better choice, and the LLM's biased errors are a reason for caution beyond its lower scores.
+On a leakage-free split of Nepali COVID-19 tweets, fine-tuned XLM-RoBERTa reached 0.707 macro-F1, a character n-gram baseline 0.657, and a 3B-parameter instruction-tuned LLM 0.480 zero-shot and 0.539 with six examples. For Nepali sentiment classification of noisy social-media text with about 27,000 labelled examples, fine-tuning a multilingual encoder remains the better choice than prompting a 3B-parameter open LLM, and the LLM's biased errors are a reason for caution beyond its lower scores.
 
 \section*{Data and code availability}
 NepCOV19Tweets was created by Sitaula et al.\ \cite{sitaula2021}; I used the public copy on the Hugging Face Hub (\texttt{raygx/NepCov19Tweets}), and the data belong to their original authors. All code, the exact prompts, metrics, per-tweet predictions, figures and the statistics script are at \url{https://github.com/subarna007/nepali-sentiment-finetune-vs-llm}.

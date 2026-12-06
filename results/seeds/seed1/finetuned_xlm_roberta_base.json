@@ -1,0 +1,81 @@
+{
+  "key": "finetuned_xlm_roberta_base",
+  "method": "Fine-tuned xlm-roberta-base",
+  "n_test": 3346,
+  "accuracy": 0.7767483562462641,
+  "macro_f1": 0.7029683554867815,
+  "weighted_f1": 0.769172526658982,
+  "per_class": {
+    "negative": {
+      "precision": 0.8106761565836299,
+      "recall": 0.8375,
+      "f1": 0.823869801084991,
+      "support": 1360
+    },
+    "neutral": {
+      "precision": 0.565597667638484,
+      "recall": 0.39835728952772076,
+      "f1": 0.4674698795180723,
+      "support": 487
+    },
+    "positive": {
+      "precision": 0.7922403003754693,
+      "recall": 0.8445630420280187,
+      "f1": 0.8175653858572812,
+      "support": 1499
+    }
+  },
+  "confusion_matrix": [
+    [
+      1139,
+      59,
+      162
+    ],
+    [
+      123,
+      194,
+      170
+    ],
+    [
+      143,
+      90,
+      1266
+    ]
+  ],
+  "val_macro_f1": 0.6890491840068877,
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 0.7600197039133693,
+      "val_macro_f1": 0.6316997654500475
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.591612988604396,
+      "val_macro_f1": 0.6679882412299492
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.5159597309060454,
+      "val_macro_f1": 0.6806849688908839
+    },
+    {
+      "epoch": 4,
+      "train_loss": 0.45785798276064016,
+      "val_macro_f1": 0.6890491840068877
+    }
+  ],
+  "trained_on": 26764,
+  "train_minutes": 12.9,
+  "hyperparameters": {
+    "epochs": 4,
+    "batch_size": 32,
+    "lr": 2e-05,
+    "max_len": 128,
+    "weight_decay": 0.01,
+    "warmup_ratio": 0.06,
+    "class_weights": false,
+    "seed": 1,
+    "split_seed": 42
+  }
+}

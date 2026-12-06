@@ -2,7 +2,7 @@
 
 Is it still worth fine-tuning a small multilingual model for a low-resource language, or can a general-purpose large language model do the job with no training at all?
 
-**Paper:** [Is fine-tuning still worth it for a low-resource language? (PDF)](paper/Dahal_2026_nepali_sentiment_finetune_vs_llm.pdf), also on [my website](https://subarnadahal007.com.np/#nepali). Version 2 (30 November 2026) adds a related-work section and a fully detailed methodology.
+**Paper:** [Is fine-tuning still worth it for a low-resource language? (PDF)](paper/Dahal_2026_nepali_sentiment_finetune_vs_llm.pdf), also on [my website](https://subarnadahal007.com.np/#nepali).
 
 This project answers that question for **Nepali**, on a public benchmark of 33.5k COVID-19 tweets labelled positive, neutral or negative. Three approaches are evaluated on exactly the same held-out test set:
 
@@ -23,7 +23,7 @@ This project answers that question for **Nepali**, on a public benchmark of 33.5
 | Fine-tuned xlm-roberta-base | 26,764 | 0.7764 | 0.7074 | 0.8205 | 0.4857 | 0.8161 | 3,346 |
 <!-- RESULTS:END -->
 
-Macro-F1 is the main metric because the classes are not balanced. Results are from a single run (seed 42) on a Kaggle T4 GPU.
+Macro-F1 is the main metric because the classes are not balanced. Results are from a single run (seed 42) on a Kaggle T4 GPU. Three repeat fine-tuning runs (seeds 42, 1, 2) gave macro-F1 0.699, 0.703 and 0.693 (mean 0.698, SD 0.005), and each still beat TF-IDF clearly (by 0.036 to 0.046, McNemar p < 1e-15); their outputs are in `results/seeds/`.
 
 ### Uncertainty and significance
 
@@ -136,7 +136,7 @@ results/                  metrics (JSON), confusion matrices, predictions
 
 ## Limitations
 
-- One dataset, one domain (COVID-19 tweets) and one random seed; differences of a point or less should not be treated as meaningful.
+- One dataset and one domain (COVID-19 tweets); the headline fine-tuning number is one run (repeats vary by about ±0.005); differences of a point or less should not be treated as meaningful.
 - Only one open LLM is tested, with one prompt. Larger or proprietary models may behave differently.
 - Sentiment labels on tweets are subjective, so the labels themselves contain noise.
 
